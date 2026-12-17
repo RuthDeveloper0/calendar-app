@@ -1,13 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App";
+import { Provider } from "react-redux";
+import { store } from "./app/store";
+import App from "./App.jsx";
 import "./index.css";
-
-// TODO 1: צרי את src/app/eventsApi.js ואת src/app/store.js (חלק א')
-// TODO 2: עטפי את <App /> ב-Provider
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <Provider store={store}>
+      <App />
+    </Provider>
   </StrictMode>
 );
